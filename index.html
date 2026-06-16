@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASINO // ZENITH ✧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<!-- MODAL CRÉDITOS -->
+<div class="modal-overlay" id="credits-modal">
+  <div class="modal-box">
+    <div class="modal-title">// editar créditos</div>
+    <input type="number" class="modal-input" id="credits-modal-input" min="0" max="999999" value="1000">
+    <div style="font-size:10px;color:var(--text-dim);margin-bottom:1rem;text-align:center">insira qualquer valor</div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeCreditsModal()">cancelar</button>
+      <button class="btn btn-primary" onclick="applyCredits()">confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">CASSINO <span>// ZENITH ✧</span></div>
+  <nav class="header-games">
+    <button class="header-game-btn active" onclick="showPage('slots', this)">◈ Slots</button>
+    <button class="header-game-btn" onclick="showPage('roulette', this)">◎ Roleta</button>
+    <button class="header-game-btn" onclick="showPage('blackjack', this)">♠ Blackjack</button>
+    <button class="header-game-btn" onclick="showPage('dice', this)">⚄ Dados</button>
+    <button class="header-game-btn" onclick="showPage('rules', this)">§ Regras</button>
+  </nav>
+  <div class="credits-bar">
+    <span class="credits-label">créditos</span>
+    <span class="credits-display" id="credits-display">1000</span>
+    <button class="btn-edit-credits" onclick="openCreditsModal()">editar</button>
+  </div>
+</header>
+
+<!-- ═══════════ PAGE: SLOTS ═══════════ -->
+<div class="page active" id="page-slots">
+  <div class="section-title">// máquina caça-níquel</div>
+
+  <div class="game-card">
+    <div class="game-title">◈ SLOTS</div>
+
+    <div class="slots-display">
+      <div class="slot-reel" id="reel-0">🍒</div>
+      <div class="slot-reel" id="reel-1">🍋</div>
+      <div class="slot-reel" id="reel-2">⭐</div>
+    </div>
+
+    <div class="status-row">
+      <div>última rodada: <span id="slots-last">—</span></div>
+      <div>rodadas: <span id="slots-rounds">0</span></div>
+    </div>
+
+    <div class="bet-row">
+      <span class="bet-label">aposta</span>
+      <input type="number" class="bet-input" id="slots-bet" value="10" min="1" max="1000">
+      <div class="bet-quick">
+        <button class="btn-quick" onclick="setBet('slots-bet',1)">mín</button>
+        <button class="btn-quick" onclick="setBet('slots-bet',10)">10</button>
+        <button class="btn-quick" onclick="setBet('slots-bet',50)">50</button>
+        <button class="btn-quick" onclick="setBet('slots-bet',100)">100</button>
+        <button class="btn-quick" onclick="setBet('slots-bet',500)">500</button>
+        <button class="btn-quick" onclick="setBet('slots-bet','max')">máx</button>
+      </div>
+    </div>
+
+    <div class="spin-hint">⬇ aposte e gire ⬇</div>
+    <button class="btn-spin-main" id="slots-spin-btn" onclick="spinSlots()">
+      <span>◈ &nbsp; G I R A R &nbsp; ◈</span>
+    </button>
+
+    <div class="result-msg" id="slots-result"></div>
+
+    <hr class="divider">
+
+    <div class="slots-paytable">
+      <div style="font-size:9px;letter-spacing:0.15em;color:var(--text-dim);text-transform:uppercase;margin-bottom:6px">tabela de pagamentos</div>
+      <div class="paytable-row"><span>💎 💎 💎</span><span class="paytable-mult">× 100</span></div>
+      <div class="paytable-row"><span>7️⃣ 7️⃣ 7️⃣</span><span class="paytable-mult">× 50</span></div>
+      <div class="paytable-row"><span>⭐ ⭐ ⭐</span><span class="paytable-mult">× 20</span></div>
+      <div class="paytable-row"><span>🔔 🔔 🔔</span><span class="paytable-mult">× 15</span></div>
+      <div class="paytable-row"><span>🍇 🍇 🍇</span><span class="paytable-mult">× 10</span></div>
+      <div class="paytable-row"><span>🍊 🍊 🍊</span><span class="paytable-mult">× 8</span></div>
+      <div class="paytable-row"><span>🍋 🍋 🍋</span><span class="paytable-mult">× 6</span></div>
+      <div class="paytable-row"><span>🍒 🍒 🍒</span><span class="paytable-mult">× 5</span></div>
+      <div class="paytable-row"><span>qualquer 2 iguais</span><span class="paytable-mult">× 1.5</span></div>
+      <div class="paytable-row"><span>🍒 + 🍒 (parcial)</span><span class="paytable-mult">× 2</span></div>
+    </div>
+
+    <div class="game-log" id="slots-log"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: ROULETTE ═══════════ -->
+<div class="page" id="page-roulette">
+  <div class="section-title">// roleta europeia</div>
+
+  <div class="game-card">
+    <div class="game-title">◎ ROLETA</div>
+
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start;">
+      <div style="flex:0 0 auto;">
+        <div class="roulette-wheel">
+          <svg class="roulette-svg" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="#1a1e25" stroke="#2a2e38" stroke-width="2"/>
+            <circle cx="100" cy="100" r="75" fill="none" stroke="#2a2e38" stroke-width="1"/>
+            <circle cx="100" cy="100" r="10" fill="#2a2e38" stroke="#c9a84c" stroke-width="1"/>
+            <!-- wheel segments generated by JS -->
+            <g id="wheel-segments"></g>
+            <circle id="roulette-ball" cx="100" cy="20" r="6" fill="#e8ecf5" stroke="#c9a84c" stroke-width="1"/>
+            <text x="100" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#c9a84c" id="wheel-num-display">—</text>
+          </svg>
+        </div>
+        <div class="roulette-result-num" id="roulette-result-num" style="color:var(--text-dim)">—</div>
+      </div>
+
+      <div style="flex:1;min-width:200px;">
+        <div class="bet-row">
+          <span class="bet-label">aposta</span>
+          <input type="number" class="bet-input" id="roulette-bet" value="10" min="1" max="1000">
+          <div class="bet-quick">
+            <button class="btn-quick" onclick="setBet('roulette-bet',1)">1</button>
+            <button class="btn-quick" onclick="setBet('roulette-bet',25)">25</button>
+            <button class="btn-quick" onclick="setBet('roulette-bet',100)">100</button>
+            <button class="btn-quick" onclick="setBet('roulette-bet','max')">máx</button>
+          </div>
+        </div>
+
+        <div class="roulette-bet-group">
+          <div class="roulette-bet-label">apostas externas (1:1)</div>
+          <div class="roulette-bet-buttons">
+            <button class="btn-rbet red-bet" onclick="selectRouletteBet('red')" id="rbtn-red">Vermelho</button>
+            <button class="btn-rbet black-bet" onclick="selectRouletteBet('black')" id="rbtn-black">Preto</button>
+            <button class="btn-rbet" onclick="selectRouletteBet('even')" id="rbtn-even">Par</button>
+            <button class="btn-rbet" onclick="selectRouletteBet('odd')" id="rbtn-odd">Ímpar</button>
+            <button class="btn-rbet" onclick="selectRouletteBet('low')" id="rbtn-low">1–18</button>
+            <button class="btn-rbet" onclick="selectRouletteBet('high')" id="rbtn-high">19–36</button>
+          </div>
+        </div>
+
+        <div class="roulette-bet-group" style="margin-top:0.75rem;">
+          <div class="roulette-bet-label">dúzias (2:1)</div>
+          <div class="roulette-bet-buttons">
+            <button class="btn-rbet" onclick="selectRouletteBet('d1')" id="rbtn-d1">1ª (1–12)</button>
+            <button class="btn-rbet" onclick="selectRouletteBet('d2')" id="rbtn-d2">2ª (13–24)</button>
+            <button class="btn-rbet" onclick="selectRouletteBet('d3')" id="rbtn-d3">3ª (25–36)</button>
+          </div>
+        </div>
+
+        <div class="roulette-bet-group" style="margin-top:0.75rem;">
+          <div class="roulette-bet-label">número direto (35:1)</div>
+          <div class="num-grid" id="roulette-numgrid"></div>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;gap:8px;">
+          <button class="btn btn-primary" id="roulette-spin-btn" onclick="spinRoulette()">[ GIRAR ]</button>
+          <button class="btn" onclick="clearRouletteBet()">limpar</button>
+        </div>
+
+        <div class="result-msg" id="roulette-result"></div>
+      </div>
+    </div>
+
+    <div class="game-log" id="roulette-log"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: BLACKJACK ═══════════ -->
+<div class="page" id="page-blackjack">
+  <div class="section-title">// blackjack — 21</div>
+
+  <div class="game-card">
+    <div class="game-title">♠ BLACKJACK</div>
+
+    <div class="bet-row">
+      <span class="bet-label">aposta</span>
+      <input type="number" class="bet-input" id="bj-bet" value="25" min="1" max="1000">
+      <div class="bet-quick">
+        <button class="btn-quick" onclick="setBet('bj-bet',5)">5</button>
+        <button class="btn-quick" onclick="setBet('bj-bet',25)">25</button>
+        <button class="btn-quick" onclick="setBet('bj-bet',100)">100</button>
+        <button class="btn-quick" onclick="setBet('bj-bet',500)">500</button>
+        <button class="btn-quick" onclick="setBet('bj-bet','max')">máx</button>
+      </div>
+    </div>
+
+    <div class="bj-table">
+      <div class="bj-label">dealer</div>
+      <div class="bj-hand" id="dealer-hand"></div>
+      <div class="bj-score">total: <span id="dealer-score">—</span></div>
+
+      <hr class="divider">
+
+      <div class="bj-label">você</div>
+      <div class="bj-hand" id="player-hand"></div>
+      <div class="bj-score">total: <span id="player-score">—</span></div>
+    </div>
+
+    <div class="bj-controls" id="bj-controls">
+      <button class="btn btn-primary" onclick="bjDeal()" id="bj-deal-btn">[ NOVA MÃO ]</button>
+      <button class="btn" onclick="bjHit()" id="bj-hit-btn" disabled>[ CARTA ]</button>
+      <button class="btn" onclick="bjStand()" id="bj-stand-btn" disabled>[ PARAR ]</button>
+      <button class="btn" onclick="bjDouble()" id="bj-double-btn" disabled>[ DOBRAR ]</button>
+    </div>
+
+    <div class="result-msg" id="bj-result"></div>
+    <div class="game-log" id="bj-log"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: DICE ═══════════ -->
+<div class="page" id="page-dice">
+  <div class="section-title">// dados — craps simplificado</div>
+
+  <div class="game-card">
+    <div class="game-title">⚄ DADOS</div>
+
+    <div class="dice-display">
+      <div class="die" id="die-0">⚀</div>
+      <div class="die" id="die-1">⚁</div>
+      <div class="dice-sum" id="dice-sum">—</div>
+    </div>
+
+    <div class="status-row">
+      <div>último: <span id="dice-last">—</span></div>
+      <div>point: <span id="dice-point">—</span></div>
+      <div>fase: <span id="dice-phase">come-out</span></div>
+    </div>
+
+    <div class="bet-row">
+      <span class="bet-label">aposta</span>
+      <input type="number" class="bet-input" id="dice-bet" value="20" min="1" max="1000">
+      <div class="bet-quick">
+        <button class="btn-quick" onclick="setBet('dice-bet',5)">5</button>
+        <button class="btn-quick" onclick="setBet('dice-bet',20)">20</button>
+        <button class="btn-quick" onclick="setBet('dice-bet',100)">100</button>
+        <button class="btn-quick" onclick="setBet('dice-bet','max')">máx</button>
+      </div>
+    </div>
+
+    <div class="roulette-bet-label" style="margin-bottom:6px;">selecione o tipo de aposta</div>
+    <div class="dice-bet-grid" id="dice-bet-grid">
+      <button class="btn-dbet selected" onclick="selectDiceBet('pass')" id="dbtn-pass">
+        <span class="dbet-name">PASS LINE</span>
+        <span class="dbet-odds">1:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('dontpass')" id="dbtn-dontpass">
+        <span class="dbet-name">DON'T PASS</span>
+        <span class="dbet-odds">1:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('any7')" id="dbtn-any7">
+        <span class="dbet-name">ANY 7</span>
+        <span class="dbet-odds">4:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('any11')" id="dbtn-any11">
+        <span class="dbet-name">ANY 11</span>
+        <span class="dbet-odds">15:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('snake')" id="dbtn-snake">
+        <span class="dbet-name">SNAKE EYES (2)</span>
+        <span class="dbet-odds">30:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('box')" id="dbtn-box">
+        <span class="dbet-name">MIDNIGHT (12)</span>
+        <span class="dbet-odds">30:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('hard4')" id="dbtn-hard4">
+        <span class="dbet-name">HARD 4</span>
+        <span class="dbet-odds">7:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('hard6')" id="dbtn-hard6">
+        <span class="dbet-name">HARD 6</span>
+        <span class="dbet-odds">9:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('hard8')" id="dbtn-hard8">
+        <span class="dbet-name">HARD 8</span>
+        <span class="dbet-odds">9:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('hard10')" id="dbtn-hard10">
+        <span class="dbet-name">HARD 10</span>
+        <span class="dbet-odds">7:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('field')" id="dbtn-field">
+        <span class="dbet-name">FIELD (3,4,9,10,11)</span>
+        <span class="dbet-odds">1:1</span>
+      </button>
+      <button class="btn-dbet" onclick="selectDiceBet('bigfield')" id="dbtn-bigfield">
+        <span class="dbet-name">BIG FIELD (2,12)</span>
+        <span class="dbet-odds">2:1</span>
+      </button>
+    </div>
+
+    <div class="spin-hint">⬇ aposte e role ⬇</div>
+    <button class="btn-spin-main" id="dice-roll-btn" onclick="rollDice()">
+      <span>⚄ &nbsp; R O L A R &nbsp; ⚄</span>
+    </button>
+
+    <div class="result-msg" id="dice-result"></div>
+    <div class="game-log" id="dice-log"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: RULES ═══════════ -->
+<div class="page" id="page-rules">
+  <div class="section-title">// regras dos jogos</div>
+
+  <div class="rules-section">
+    <div class="rules-game-title">◈ SLOTS — Caça-Níquel</div>
+    <div class="rules-text">
+      <p>A máquina possui três rolos, cada um com 8 símbolos possíveis. Ao girar, os rolos param aleatoriamente. Pagamentos são feitos quando símbolos iguais aparecem nos três rolos.</p>
+      <h4>como jogar</h4>
+      <p>Defina uma aposta (1–1000 créditos) e pressione GIRAR. Se os três rolos mostrarem o mesmo símbolo, você recebe a aposta multiplicada pelo fator da tabela. Dois símbolos iguais paga ×1.5.</p>
+      <h4>tabela de pagamentos</h4>
+      <table class="rules-table">
+        <tr><th>combinação</th><th>multiplicador</th><th>exemplo (aposta 100)</th></tr>
+        <tr><td>💎 💎 💎</td><td>× 100</td><td>10.000 créditos</td></tr>
+        <tr><td>7️⃣ 7️⃣ 7️⃣</td><td>× 50</td><td>5.000 créditos</td></tr>
+        <tr><td>⭐ ⭐ ⭐</td><td>× 20</td><td>2.000 créditos</td></tr>
+        <tr><td>🔔 🔔 🔔</td><td>× 15</td><td>1.500 créditos</td></tr>
+        <tr><td>🍇 🍇 🍇</td><td>× 10</td><td>1.000 créditos</td></tr>
+        <tr><td>🍊 🍊 🍊</td><td>× 8</td><td>800 créditos</td></tr>
+        <tr><td>🍋 🍋 🍋</td><td>× 6</td><td>600 créditos</td></tr>
+        <tr><td>🍒 🍒 🍒</td><td>× 5</td><td>500 créditos</td></tr>
+        <tr><td>quaisquer 2 iguais</td><td>× 1.5</td><td>150 créditos</td></tr>
+      </table>
+      <p style="color:var(--text-dim);font-size:11px;">Sem combinação: perde a aposta. Os rolos são independentes com probabilidade igual para cada símbolo.</p>
+    </div>
+  </div>
+
+  <div class="rules-section">
+    <div class="rules-game-title">◎ ROLETA — Europeia (37 números)</div>
+    <div class="rules-text">
+      <p>A roleta europeia possui 37 bolsos numerados de 0 a 36. O zero é verde; 18 números são vermelhos e 18 são pretos. A casa tem vantagem de 2,7% (bola no 0 perde nas apostas externas).</p>
+      <h4>tipos de aposta</h4>
+      <table class="rules-table">
+        <tr><th>aposta</th><th>pagamento</th><th>descrição</th></tr>
+        <tr><td>Número direto</td><td>35:1</td><td>um número específico (0–36)</td></tr>
+        <tr><td>Vermelho / Preto</td><td>1:1</td><td>cor do número sorteado</td></tr>
+        <tr><td>Par / Ímpar</td><td>1:1</td><td>paridade (0 não conta)</td></tr>
+        <tr><td>Baixo (1–18)</td><td>1:1</td><td>números 1 a 18</td></tr>
+        <tr><td>Alto (19–36)</td><td>1:1</td><td>números 19 a 36</td></tr>
+        <tr><td>1ª Dúzia (1–12)</td><td>2:1</td><td>números 1 a 12</td></tr>
+        <tr><td>2ª Dúzia (13–24)</td><td>2:1</td><td>números 13 a 24</td></tr>
+        <tr><td>3ª Dúzia (25–36)</td><td>2:1</td><td>números 25 a 36</td></tr>
+      </table>
+      <h4>números vermelhos</h4>
+      <p style="color:var(--red)">1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36</p>
+    </div>
+  </div>
+
+  <div class="rules-section">
+    <div class="rules-game-title">♠ BLACKJACK — 21</div>
+    <div class="rules-text">
+      <p>O objetivo é ter uma mão mais próxima de 21 que o dealer, sem ultrapassar. Cartas numéricas valem seu número. Figuras (J, Q, K) valem 10. Ás vale 11 ou 1 (o que for mais vantajoso).</p>
+      <h4>como jogar</h4>
+      <p>Defina sua aposta e pressione NOVA MÃO. Você e o dealer recebem 2 cartas; uma carta do dealer fica virada. Escolha sua ação:</p>
+      <table class="rules-table">
+        <tr><th>ação</th><th>descrição</th></tr>
+        <tr><td>CARTA (Hit)</td><td>recebe mais uma carta</td></tr>
+        <tr><td>PARAR (Stand)</td><td>mantém a mão atual</td></tr>
+        <tr><td>DOBRAR (Double Down)</td><td>dobra a aposta, recebe exatamente 1 carta e para</td></tr>
+      </table>
+      <h4>regras do dealer</h4>
+      <p>O dealer sempre compra carta com 16 ou menos e para com 17 ou mais (incluindo soft 17).</p>
+      <h4>pagamentos</h4>
+      <table class="rules-table">
+        <tr><th>resultado</th><th>pagamento</th></tr>
+        <tr><td>Blackjack (Ás + figura/10)</td><td>3:2 (×1.5)</td></tr>
+        <tr><td>Vitória normal</td><td>1:1</td></tr>
+        <tr><td>Empate (Push)</td><td>devolve a aposta</td></tr>
+        <tr><td>Derrota / Bust</td><td>perde a aposta</td></tr>
+      </table>
+      <p style="color:var(--text-dim);font-size:11px;">Baralho de 52 cartas, embaralhado a cada rodada. Blackjack paga mais que uma vitória normal.</p>
+    </div>
+  </div>
+
+  <div class="rules-section">
+    <div class="rules-game-title">⚄ DADOS — Craps Simplificado</div>
+    <div class="rules-text">
+      <p>Dois dados de 6 faces são lançados. O resultado é a soma (2 a 12). O sistema inclui apostas simples de uma rodada e apostas de linha com o mecanismo de point.</p>
+      <h4>pass line / don't pass</h4>
+      <p><strong style="color:var(--accent)">Come-out:</strong> na primeira rodada, 7 ou 11 → Pass Line vence, Don't Pass perde. 2, 3 ou 12 (craps) → Pass Line perde, Don't Pass vence (12 é push). Qualquer outro número → estabelece o point.</p>
+      <p><strong style="color:var(--accent)">Point:</strong> o jogador continua rolando. Se o point sair antes do 7 → Pass Line vence. Se o 7 sair antes → Don't Pass vence.</p>
+      <h4>apostas de uma rodada</h4>
+      <table class="rules-table">
+        <tr><th>aposta</th><th>pagamento</th><th>condição de vitória</th></tr>
+        <tr><td>Any 7</td><td>4:1</td><td>soma = 7</td></tr>
+        <tr><td>Any 11</td><td>15:1</td><td>soma = 11</td></tr>
+        <tr><td>Snake Eyes (2)</td><td>30:1</td><td>soma = 2 (⚀⚀)</td></tr>
+        <tr><td>Midnight (12)</td><td>30:1</td><td>soma = 12 (⚅⚅)</td></tr>
+        <tr><td>Hard 4</td><td>7:1</td><td>⚁⚁ (2+2)</td></tr>
+        <tr><td>Hard 6</td><td>9:1</td><td>⚂⚂ (3+3)</td></tr>
+        <tr><td>Hard 8</td><td>9:1</td><td>⚃⚃ (4+4)</td></tr>
+        <tr><td>Hard 10</td><td>7:1</td><td>⚄⚄ (5+5)</td></tr>
+        <tr><td>Field (3,4,9,10,11)</td><td>1:1</td><td>soma ∈ {3,4,9,10,11}</td></tr>
+        <tr><td>Big Field (2,12)</td><td>2:1</td><td>soma = 2 ou 12</td></tr>
+      </table>
+      <p style="color:var(--text-dim);font-size:11px;">Apostas de linha (Pass/Don't Pass) são resolvidas ao longo de múltiplas rodadas até que o point ou o 7 apareça.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    &nbsp;&nbsp;&nbsp; CASSINO // ZENITH ✧ &nbsp;·&nbsp; jogue com responsabilidade &nbsp;·&nbsp; créditos são ficcionais &nbsp;·&nbsp; Slots · Roleta · Blackjack · Dados &nbsp;·&nbsp; boa sorte &nbsp;·&nbsp; CASSINO // ZENITH ✧ &nbsp;·&nbsp; jogue com responsabilidade &nbsp;·&nbsp; créditos são ficcionais &nbsp;·&nbsp; Slots · Roleta · Blackjack · Dados &nbsp;·&nbsp; boa sorte &nbsp;·&nbsp;
+  </span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CORE
+// ═══════════════════════════════════════════════
+let credits = 1000;
+
+function updateCreditsDisplay() {
+  document.getElementById('credits-display').textContent = credits.toLocaleString('pt-BR');
+}
+
+function openCreditsModal() {
+  document.getElementById('credits-modal-input').value = credits;
+  document.getElementById('credits-modal').classList.add('open');
+  setTimeout(() => document.getElementById('credits-modal-input').focus(), 50);
+}
+
+function closeCreditsModal() {
+  document.getElementById('credits-modal').classList.remove('open');
+}
+
+function applyCredits() {
+  const v = parseInt(document.getElementById('credits-modal-input').value);
+  if (!isNaN(v) && v >= 0) {
+    credits = v;
+    updateCreditsDisplay();
+  }
+  closeCreditsModal();
+}
+
+document.getElementById('credits-modal-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') applyCredits();
+  if (e.key === 'Escape') closeCreditsModal();
+});
+
+document.getElementById('credits-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('credits-modal')) closeCreditsModal();
+});
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.header-game-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function setBet(inputId, val) {
+  const inp = document.getElementById(inputId);
+  if (val === 'max') val = Math.min(1000, credits);
+  inp.value = Math.max(1, Math.min(1000, parseInt(val)));
+}
+
+function getBet(inputId) {
+  const v = parseInt(document.getElementById(inputId).value);
+  return isNaN(v) ? 1 : Math.max(1, Math.min(1000, v));
+}
+
+function addLog(logId, text, cls = '') {
+  const log = document.getElementById(logId);
+  const entry = document.createElement('div');
+  entry.className = 'log-entry ' + cls;
+  const now = new Date();
+  const t = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  entry.textContent = `[${t}] ${text}`;
+  log.insertBefore(entry, log.firstChild);
+  while (log.children.length > 8) log.removeChild(log.lastChild);
+}
+
+// ═══════════════════════════════════════════════
+// SLOTS
+// ═══════════════════════════════════════════════
+const SLOT_SYMBOLS = ['🍒', '🍋', '🍊', '🍇', '🔔', '⭐', '7️⃣', '💎'];
+const SLOT_PAY = {
+  '💎': 100, '7️⃣': 50, '⭐': 20, '🔔': 15,
+  '🍇': 10, '🍊': 8, '🍋': 6, '🍒': 5
+};
+
+let slotsRounds = 0;
+let slotsSpinning = false;
+
+function spinSlots() {
+  if (slotsSpinning) return;
+  const bet = getBet('slots-bet');
+  if (bet > credits) {
+    document.getElementById('slots-result').textContent = 'créditos insuficientes.';
+    document.getElementById('slots-result').className = 'result-msg result-lose';
+    return;
+  }
+
+  credits -= bet;
+  updateCreditsDisplay();
+  slotsSpinning = true;
+  document.getElementById('slots-spin-btn').disabled = true;
+  document.getElementById('slots-result').textContent = '';
+
+  const reels = [0, 1, 2].map(i => document.getElementById('reel-' + i));
+  reels.forEach(r => { r.classList.add('spinning'); r.classList.remove('winner'); });
+
+  const results = [0, 1, 2].map(() => Math.floor(Math.random() * SLOT_SYMBOLS.length));
+  const stopTimes = [600, 900, 1200];
+
+  stopTimes.forEach((t, i) => {
+    let interval = setInterval(() => {
+      reels[i].textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+    }, 60);
+    setTimeout(() => {
+      clearInterval(interval);
+      reels[i].textContent = SLOT_SYMBOLS[results[i]];
+      reels[i].classList.remove('spinning');
+      if (i === 2) resolveSlots(results, bet, reels);
+    }, t);
+  });
+}
+
+function resolveSlots(results, bet, reels) {
+  const syms = results.map(r => SLOT_SYMBOLS[r]);
+  let mult = 0;
+  let winMsg = '';
+
+  if (syms[0] === syms[1] && syms[1] === syms[2]) {
+    mult = SLOT_PAY[syms[0]];
+    winMsg = `JACKPOT! ${syms[0]}${syms[0]}${syms[0]} × ${mult}`;
+    reels.forEach(r => r.classList.add('winner'));
+  } else {
+    // check pairs
+    const counts = {};
+    syms.forEach(s => counts[s] = (counts[s] || 0) + 1);
+    const hasPair = Object.values(counts).some(c => c >= 2);
+    if (hasPair) {
+      mult = 1.5;
+      winMsg = `par! × 1.5`;
+    }
+  }
+
+  let gain = 0;
+  if (mult > 0) {
+    gain = Math.floor(bet * mult);
+    credits += gain;
+    updateCreditsDisplay();
+    const resultEl = document.getElementById('slots-result');
+    resultEl.textContent = `${winMsg} → +${gain} créditos`;
+    resultEl.className = 'result-msg result-win';
+    addLog('slots-log', `+${gain} cr | ${syms.join('')} ×${mult} | aposta ${bet}`, 'win');
+  } else {
+    const resultEl = document.getElementById('slots-result');
+    resultEl.textContent = `sem combinação — -${bet} créditos`;
+    resultEl.className = 'result-msg result-lose';
+    addLog('slots-log', `-${bet} cr | ${syms.join('')}`, 'lose');
+  }
+
+  slotsRounds++;
+  document.getElementById('slots-rounds').textContent = slotsRounds;
+  document.getElementById('slots-last').textContent = syms.join('');
+  slotsSpinning = false;
+  document.getElementById('slots-spin-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════
+// ROULETTE
+// ═══════════════════════════════════════════════
+const RED_NUMS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+let selectedRouletteBet = null;
+let selectedRouletteNum = null;
+let rouletteSpinning = false;
+
+// Build num grid
+function buildRouletteGrid() {
+  const grid = document.getElementById('roulette-numgrid');
+  grid.innerHTML = '';
+  // 0
+  const z = document.createElement('button');
+  z.className = 'btn-num green-n';
+  z.textContent = '0';
+  z.id = 'rnum-0';
+  z.onclick = () => selectRouletteNum(0);
+  grid.appendChild(z);
+
+  for (let i = 1; i <= 36; i++) {
+    const b = document.createElement('button');
+    b.className = 'btn-num ' + (RED_NUMS.has(i) ? 'red-n' : 'black-n');
+    b.textContent = i;
+    b.id = 'rnum-' + i;
+    b.onclick = (() => { const n = i; return () => selectRouletteNum(n); })();
+    grid.appendChild(b);
+  }
+}
+
+function selectRouletteBet(type) {
+  selectedRouletteBet = type;
+  selectedRouletteNum = null;
+  // clear num selections
+  document.querySelectorAll('.btn-num').forEach(b => b.classList.remove('selected'));
+  // clear other btns
+  document.querySelectorAll('.btn-rbet').forEach(b => b.classList.remove('selected'));
+  const el = document.getElementById('rbtn-' + type);
+  if (el) el.classList.add('selected');
+}
+
+function selectRouletteNum(n) {
+  selectedRouletteBet = 'number';
+  selectedRouletteNum = n;
+  document.querySelectorAll('.btn-rbet').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.btn-num').forEach(b => b.classList.remove('selected'));
+  document.getElementById('rnum-' + n).classList.add('selected');
+}
+
+function clearRouletteBet() {
+  selectedRouletteBet = null;
+  selectedRouletteNum = null;
+  document.querySelectorAll('.btn-rbet, .btn-num').forEach(b => b.classList.remove('selected'));
+  document.getElementById('roulette-result').textContent = '';
+}
+
+function spinRoulette() {
+  if (rouletteSpinning) return;
+  if (!selectedRouletteBet) {
+    document.getElementById('roulette-result').textContent = 'selecione um tipo de aposta.';
+    document.getElementById('roulette-result').className = 'result-msg result-lose';
+    return;
+  }
+  const bet = getBet('roulette-bet');
+  if (bet > credits) {
+    document.getElementById('roulette-result').textContent = 'créditos insuficientes.';
+    document.getElementById('roulette-result').className = 'result-msg result-lose';
+    return;
+  }
+
+  credits -= bet;
+  updateCreditsDisplay();
+  rouletteSpinning = true;
+  document.getElementById('roulette-spin-btn').disabled = true;
+  document.getElementById('roulette-result').textContent = '...';
+
+  // Animate ball
+  const ball = document.getElementById('roulette-ball');
+  const numDisp = document.getElementById('roulette-result-num');
+  numDisp.style.color = 'var(--text-dim)';
+  numDisp.textContent = '...';
+
+  let frame = 0;
+  const totalFrames = 40;
+  const result = Math.floor(Math.random() * 37);
+
+  const anim = setInterval(() => {
+    frame++;
+    const angle = (frame / totalFrames) * Math.PI * 8;
+    const radius = 82;
+    const x = 100 + Math.cos(angle) * radius;
+    const y = 100 + Math.sin(angle) * radius;
+    ball.setAttribute('cx', x.toFixed(1));
+    ball.setAttribute('cy', y.toFixed(1));
+
+    if (frame >= totalFrames) {
+      clearInterval(anim);
+      resolveRoulette(result, bet);
+    }
+  }, 40);
+}
+
+function resolveRoulette(num, bet) {
+  const isRed = RED_NUMS.has(num);
+  const isBlack = num !== 0 && !isRed;
+  const isZero = num === 0;
+
+  const numDisp = document.getElementById('roulette-result-num');
+  numDisp.textContent = num;
+  numDisp.style.color = isZero ? 'var(--green)' : (isRed ? 'var(--red)' : 'var(--text-bright)');
+  document.getElementById('wheel-num-display').textContent = num;
+
+  let payout = 0;
+  let win = false;
+
+  switch (selectedRouletteBet) {
+    case 'red': win = isRed; payout = bet * 2; break;
+    case 'black': win = isBlack; payout = bet * 2; break;
+    case 'even': win = !isZero && num % 2 === 0; payout = bet * 2; break;
+    case 'odd': win = !isZero && num % 2 !== 0; payout = bet * 2; break;
+    case 'low': win = num >= 1 && num <= 18; payout = bet * 2; break;
+    case 'high': win = num >= 19 && num <= 36; payout = bet * 2; break;
+    case 'd1': win = num >= 1 && num <= 12; payout = bet * 3; break;
+    case 'd2': win = num >= 13 && num <= 24; payout = bet * 3; break;
+    case 'd3': win = num >= 25 && num <= 36; payout = bet * 3; break;
+    case 'number': win = num === selectedRouletteNum; payout = bet * 36; break;
+  }
+
+  const resEl = document.getElementById('roulette-result');
+  const betLabel = selectedRouletteBet === 'number' ? `número ${selectedRouletteNum}` : selectedRouletteBet;
+
+  if (win) {
+    credits += payout;
+    updateCreditsDisplay();
+    const profit = payout - bet;
+    resEl.textContent = `saiu ${num} — ganhou! +${profit} créditos`;
+    resEl.className = 'result-msg result-win';
+    addLog('roulette-log', `saiu ${num} | ${betLabel} → +${profit} cr`, 'win');
+  } else {
+    resEl.textContent = `saiu ${num} — perdeu. -${bet} créditos`;
+    resEl.className = 'result-msg result-lose';
+    addLog('roulette-log', `saiu ${num} | ${betLabel} → -${bet} cr`, 'lose');
+  }
+
+  rouletteSpinning = false;
+  document.getElementById('roulette-spin-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════
+// BLACKJACK
+// ═══════════════════════════════════════════════
+const SUITS = ['♠', '♥', '♦', '♣'];
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let bjDeck = [], bjPlayer = [], bjDealer = [], bjBet = 0, bjActive = false;
+
+function makeDeck() {
+  const d = [];
+  for (const s of SUITS)
+    for (const r of RANKS)
+      d.push({ rank: r, suit: s });
+  return d.sort(() => Math.random() - 0.5);
+}
+
+function cardValue(rank) {
+  if (rank === 'A') return 11;
+  if (['J','Q','K'].includes(rank)) return 10;
+  return parseInt(rank);
+}
+
+function handScore(hand) {
+  let score = 0, aces = 0;
+  for (const c of hand) {
+    score += cardValue(c.rank);
+    if (c.rank === 'A') aces++;
+  }
+  while (score > 21 && aces > 0) { score -= 10; aces--; }
+  return score;
+}
+
+function renderCard(c, hidden = false) {
+  const div = document.createElement('div');
+  const redSuits = ['♥', '♦'];
+  if (hidden) {
+    div.className = 'card hidden';
+  } else {
+    div.className = 'card' + (redSuits.includes(c.suit) ? ' red' : '');
+    div.innerHTML = `<span class="card-val">${c.rank}</span><span class="card-suit">${c.suit}</span>`;
+  }
+  return div;
+}
+
+function renderHands(hideDealer = true) {
+  const ph = document.getElementById('player-hand');
+  const dh = document.getElementById('dealer-hand');
+  ph.innerHTML = ''; dh.innerHTML = '';
+  bjPlayer.forEach(c => ph.appendChild(renderCard(c)));
+  bjDealer.forEach((c, i) => dh.appendChild(renderCard(c, i === 1 && hideDealer)));
+  document.getElementById('player-score').textContent = handScore(bjPlayer);
+  if (hideDealer) {
+    document.getElementById('dealer-score').textContent = cardValue(bjDealer[0].rank) + ' + ?';
+  } else {
+    document.getElementById('dealer-score').textContent = handScore(bjDealer);
+  }
+}
+
+function bjDeal() {
+  bjBet = getBet('bj-bet');
+  if (bjBet > credits) {
+    document.getElementById('bj-result').textContent = 'créditos insuficientes.';
+    document.getElementById('bj-result').className = 'result-msg result-lose';
+    return;
+  }
+  credits -= bjBet;
+  updateCreditsDisplay();
+
+  bjDeck = makeDeck();
+  bjPlayer = [bjDeck.pop(), bjDeck.pop()];
+  bjDealer = [bjDeck.pop(), bjDeck.pop()];
+  bjActive = true;
+
+  renderHands(true);
+  document.getElementById('bj-result').textContent = '';
+  document.getElementById('bj-deal-btn').disabled = true;
+  document.getElementById('bj-hit-btn').disabled = false;
+  document.getElementById('bj-stand-btn').disabled = false;
+  document.getElementById('bj-double-btn').disabled = false;
+
+  // Check player blackjack
+  if (handScore(bjPlayer) === 21) {
+    bjFinish();
+  }
+}
+
+function bjHit() {
+  bjPlayer.push(bjDeck.pop());
+  renderHands(true);
+  document.getElementById('bj-double-btn').disabled = true;
+  if (handScore(bjPlayer) >= 21) bjFinish();
+}
+
+function bjStand() {
+  bjFinish();
+}
+
+function bjDouble() {
+  if (bjBet > credits) { bjFinish(); return; }
+  credits -= bjBet;
+  bjBet *= 2;
+  updateCreditsDisplay();
+  bjPlayer.push(bjDeck.pop());
+  renderHands(true);
+  bjFinish();
+}
+
+function bjFinish() {
+  document.getElementById('bj-hit-btn').disabled = true;
+  document.getElementById('bj-stand-btn').disabled = true;
+  document.getElementById('bj-double-btn').disabled = true;
+
+  const pScore = handScore(bjPlayer);
+
+  if (pScore > 21) {
+    renderHands(false);
+    bjEnd('bust', pScore, 0);
+    return;
+  }
+
+  // Dealer plays
+  while (handScore(bjDealer) < 17) bjDealer.push(bjDeck.pop());
+  const dScore = handScore(bjDealer);
+  renderHands(false);
+
+  const pBJ = bjPlayer.length === 2 && pScore === 21;
+  const dBJ = bjDealer.length === 2 && dScore === 21;
+
+  if (pBJ && dBJ) { bjEnd('push', pScore, dScore); return; }
+  if (pBJ) { bjEnd('blackjack', pScore, dScore); return; }
+  if (dBJ) { bjEnd('lose', pScore, dScore); return; }
+  if (dScore > 21 || pScore > dScore) { bjEnd('win', pScore, dScore); return; }
+  if (pScore === dScore) { bjEnd('push', pScore, dScore); return; }
+  bjEnd('lose', pScore, dScore);
+}
+
+function bjEnd(outcome, pScore, dScore) {
+  const resEl = document.getElementById('bj-result');
+  let msg = '';
+
+  switch (outcome) {
+    case 'blackjack':
+      const bjPay = Math.floor(bjBet * 2.5);
+      credits += bjPay;
+      msg = `BLACKJACK! você: 21 | dealer: ${dScore} → +${bjPay - bjBet} créditos`;
+      resEl.className = 'result-msg result-win';
+      addLog('bj-log', `BJ! +${bjPay - bjBet} cr`, 'win');
+      break;
+    case 'win':
+      credits += bjBet * 2;
+      msg = `vitória! você: ${pScore} | dealer: ${dScore} → +${bjBet} créditos`;
+      resEl.className = 'result-msg result-win';
+      addLog('bj-log', `vitória ${pScore}>${dScore} +${bjBet} cr`, 'win');
+      break;
+    case 'push':
+      credits += bjBet;
+      msg = `empate! você: ${pScore} | dealer: ${dScore} → aposta devolvida`;
+      resEl.className = 'result-msg result-push';
+      addLog('bj-log', `empate ${pScore}=${dScore}`, '');
+      break;
+    case 'bust':
+      msg = `bust! ultrapassou 21 (${pScore}) → -${bjBet} créditos`;
+      resEl.className = 'result-msg result-lose';
+      addLog('bj-log', `bust ${pScore} -${bjBet} cr`, 'lose');
+      break;
+    case 'lose':
+      msg = `derrota. você: ${pScore} | dealer: ${dScore} → -${bjBet} créditos`;
+      resEl.className = 'result-msg result-lose';
+      addLog('bj-log', `derrota ${pScore}<${dScore} -${bjBet} cr`, 'lose');
+      break;
+  }
+
+  resEl.textContent = msg;
+  updateCreditsDisplay();
+  bjActive = false;
+  document.getElementById('bj-deal-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════
+// DICE / CRAPS
+// ═══════════════════════════════════════════════
+const DICE_FACES = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+let selectedDiceBet = 'pass';
+let dicePoint = null;
+let dicePhase = 'come-out'; // come-out | point
+let diceRolling = false;
+
+function selectDiceBet(type) {
+  selectedDiceBet = type;
+  document.querySelectorAll('.btn-dbet').forEach(b => b.classList.remove('selected'));
+  document.getElementById('dbtn-' + type).classList.add('selected');
+}
+
+function rollDice() {
+  if (diceRolling) return;
+
+  const bet = getBet('dice-bet');
+
+  // One-roll bets always deduct
+  const oneRollBets = ['any7','any11','snake','box','hard4','hard6','hard8','hard10','field','bigfield'];
+  const isOneRoll = oneRollBets.includes(selectedDiceBet);
+  const isLineBet = !isOneRoll;
+
+  // For line bets, only deduct on come-out
+  if (isOneRoll || dicePhase === 'come-out') {
+    if (bet > credits) {
+      document.getElementById('dice-result').textContent = 'créditos insuficientes.';
+      document.getElementById('dice-result').className = 'result-msg result-lose';
+      return;
+    }
+    credits -= bet;
+    updateCreditsDisplay();
+  }
+
+  diceRolling = true;
+  document.getElementById('dice-roll-btn').disabled = true;
+  const d0 = document.getElementById('die-0');
+  const d1 = document.getElementById('die-1');
+  d0.classList.add('rolling'); d1.classList.add('rolling');
+  d0.classList.remove('highlight'); d1.classList.remove('highlight');
+  document.getElementById('dice-sum').textContent = '...';
+  document.getElementById('dice-result').textContent = '';
+
+  let frames = 0;
+  const roll = () => {
+    d0.textContent = DICE_FACES[Math.floor(Math.random() * 6) + 1];
+    d1.textContent = DICE_FACES[Math.floor(Math.random() * 6) + 1];
+    frames++;
+    if (frames < 15) setTimeout(roll, 60);
+    else {
+      const v1 = Math.floor(Math.random() * 6) + 1;
+      const v2 = Math.floor(Math.random() * 6) + 1;
+      d0.textContent = DICE_FACES[v1];
+      d1.textContent = DICE_FACES[v2];
+      d0.classList.remove('rolling'); d1.classList.remove('rolling');
+      d0.classList.add('highlight'); d1.classList.add('highlight');
+      resolveDice(v1, v2, bet, isOneRoll);
+      diceRolling = false;
+      document.getElementById('dice-roll-btn').disabled = false;
+    }
+  };
+  roll();
+}
+
+function resolveDice(v1, v2, bet, isOneRoll) {
+  const sum = v1 + v2;
+  const isHard = v1 === v2;
+  const resEl = document.getElementById('dice-result');
+
+  document.getElementById('dice-last').textContent = `${v1}+${v2}=${sum}`;
+  document.getElementById('dice-sum').textContent = sum;
+
+  if (isOneRoll) {
+    let win = false, payout = 0, odds = 1;
+    switch (selectedDiceBet) {
+      case 'any7':     win = sum === 7;  odds = 4; break;
+      case 'any11':    win = sum === 11; odds = 15; break;
+      case 'snake':    win = sum === 2;  odds = 30; break;
+      case 'box':      win = sum === 12; odds = 30; break;
+      case 'hard4':    win = isHard && sum === 4;  odds = 7; break;
+      case 'hard6':    win = isHard && sum === 6;  odds = 9; break;
+      case 'hard8':    win = isHard && sum === 8;  odds = 9; break;
+      case 'hard10':   win = isHard && sum === 10; odds = 7; break;
+      case 'field':    win = [3,4,9,10,11].includes(sum); odds = 1; break;
+      case 'bigfield': win = sum === 2 || sum === 12; odds = 2; break;
+    }
+    if (win) {
+      payout = bet * (odds + 1);
+      credits += payout;
+      updateCreditsDisplay();
+      const profit = payout - bet;
+      resEl.textContent = `${v1}+${v2}=${sum} — ganhou! +${profit} cr (×${odds})`;
+      resEl.className = 'result-msg result-win';
+      addLog('dice-log', `+${profit} cr | ${sum} | ${selectedDiceBet}`, 'win');
+    } else {
+      resEl.textContent = `${v1}+${v2}=${sum} — perdeu. -${bet} cr`;
+      resEl.className = 'result-msg result-lose';
+      addLog('dice-log', `-${bet} cr | ${sum} | ${selectedDiceBet}`, 'lose');
+    }
+    return;
+  }
+
+  // Pass/Don't Pass
+  if (dicePhase === 'come-out') {
+    if (sum === 7 || sum === 11) {
+      // pass wins, dontpass loses
+      if (selectedDiceBet === 'pass') {
+        credits += bet * 2; updateCreditsDisplay();
+        resEl.textContent = `${sum} natural! PASS vence → +${bet} cr`;
+        resEl.className = 'result-msg result-win';
+        addLog('dice-log', `natural ${sum} PASS +${bet} cr`, 'win');
+      } else {
+        resEl.textContent = `${sum} natural — DON'T PASS perde → -${bet} cr`;
+        resEl.className = 'result-msg result-lose';
+        addLog('dice-log', `natural ${sum} DONTPASS -${bet} cr`, 'lose');
+      }
+    } else if (sum === 2 || sum === 3 || sum === 12) {
+      // craps
+      if (selectedDiceBet === 'dontpass') {
+        if (sum === 12) {
+          credits += bet; updateCreditsDisplay();
+          resEl.textContent = `craps ${sum} — empate (push) → aposta devolvida`;
+          resEl.className = 'result-msg result-push';
+          addLog('dice-log', `craps push ${sum}`, '');
+        } else {
+          credits += bet * 2; updateCreditsDisplay();
+          resEl.textContent = `craps ${sum}! DON'T PASS vence → +${bet} cr`;
+          resEl.className = 'result-msg result-win';
+          addLog('dice-log', `craps ${sum} DONTPASS +${bet} cr`, 'win');
+        }
+      } else {
+        resEl.textContent = `craps ${sum} — PASS perde → -${bet} cr`;
+        resEl.className = 'result-msg result-lose';
+        addLog('dice-log', `craps ${sum} PASS -${bet} cr`, 'lose');
+      }
+    } else {
+      // set point
+      dicePoint = sum;
+      dicePhase = 'point';
+      document.getElementById('dice-point').textContent = sum;
+      document.getElementById('dice-phase').textContent = 'point';
+      resEl.textContent = `point estabelecido: ${sum}. Continue rolando...`;
+      resEl.className = 'result-msg result-push';
+      return; // don't reset phase yet
+    }
+    dicePoint = null;
+    dicePhase = 'come-out';
+    document.getElementById('dice-point').textContent = '—';
+    document.getElementById('dice-phase').textContent = 'come-out';
+  } else {
+    // point phase
+    const bet2 = getBet('dice-bet');
+    if (sum === dicePoint) {
+      if (selectedDiceBet === 'pass') {
+        credits += bet2 * 2; updateCreditsDisplay();
+        resEl.textContent = `point ${sum}! PASS vence → +${bet2} cr`;
+        resEl.className = 'result-msg result-win';
+        addLog('dice-log', `point ${sum} PASS +${bet2} cr`, 'win');
+      } else {
+        credits -= bet2; updateCreditsDisplay();
+        resEl.textContent = `point ${sum} — DON'T PASS perde → -${bet2} cr`;
+        resEl.className = 'result-msg result-lose';
+        addLog('dice-log', `point ${sum} DONTPASS -${bet2} cr`, 'lose');
+      }
+      dicePoint = null; dicePhase = 'come-out';
+      document.getElementById('dice-point').textContent = '—';
+      document.getElementById('dice-phase').textContent = 'come-out';
+    } else if (sum === 7) {
+      if (selectedDiceBet === 'dontpass') {
+        credits += bet2 * 2; updateCreditsDisplay();
+        resEl.textContent = `seven out! DON'T PASS vence → +${bet2} cr`;
+        resEl.className = 'result-msg result-win';
+        addLog('dice-log', `7-out DONTPASS +${bet2} cr`, 'win');
+      } else {
+        credits -= bet2; updateCreditsDisplay();
+        resEl.textContent = `seven out! PASS perde → -${bet2} cr`;
+        resEl.className = 'result-msg result-lose';
+        addLog('dice-log', `7-out PASS -${bet2} cr`, 'lose');
+      }
+      dicePoint = null; dicePhase = 'come-out';
+      document.getElementById('dice-point').textContent = '—';
+      document.getElementById('dice-phase').textContent = 'come-out';
+    } else {
+      resEl.textContent = `${sum} — nem point (${dicePoint}) nem 7. Role novamente.`;
+      resEl.className = 'result-msg result-push';
+      addLog('dice-log', `neutro ${sum} | point é ${dicePoint}`, '');
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+buildRouletteGrid();
+updateCreditsDisplay();
+</script>
+</body>
+</html>
